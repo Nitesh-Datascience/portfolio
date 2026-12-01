@@ -13,16 +13,26 @@ function initInteractiveLab() {
   if (!canvas || !track) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const skills = ['PYTHON','SQL','POWER BI','EXCEL','MACHINE LEARNING','PANDAS','STATISTICS','DATA STORYTELLING'];
+  const skills = [
+    'PYTHON','SQL','EXCEL','POWER BI','PANDAS','STREAMLIT',
+    'MACHINE LEARNING','DEEP LEARNING','LSTM','RESNET-50','OCR',
+    'IOT','SENSORS','AUTOMATION','KPI DESIGN','MIS REPORTING',
+    'DASHBOARDS','EDA','CLASSIFICATION','K-MEANS','RECOMMENDATIONS',
+    'TIME SERIES','STATISTICS','DATA STORYTELLING','MODEL EVALUATION'
+  ];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const palette = ['#8de8ce','#a8a2ff','#f2c27c','#9fc7ff','#f09ac7'];
   let width = 900, height = 520, frame = 0, running = false;
   const pointer = { x: -1000, y: -1000, active: false };
   const balls = skills.map((label,i)=>({
-    label, x: 130+(i%4)*205, y: 105+Math.floor(i/4)*245,
-    vx: (i%2 ? -1 : 1) * (.35 + (i%3)*.12), vy: .15+(i%4)*.08,
-    r: 40+(i%3)*5, color: palette[i%palette.length], depth: .82+(i%4)*.09,
-    phase: i*.9, mass: 1+(i%3)*.18
+    label,
+    orbit: (Math.PI * 2 * i) / skills.length,
+    orbitSpeed: .00042 + (i % 5) * .00006,
+    x: 450 + Math.cos((Math.PI * 2 * i) / skills.length) * 190,
+    y: 260 + Math.sin((Math.PI * 2 * i) / skills.length) * 150,
+    vx: 0, vy: 0,
+    r: 21 + (i % 3) * 2, color: palette[i%palette.length],
+    depth: .82+(i%4)*.09, phase: i*.9, mass: 1+(i%3)*.18
   }));
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -45,18 +55,12 @@ function initInteractiveLab() {
     balls.forEach((b,i)=>{
       if (!reduced) {
         b.phase += .008*b.depth;
-        b.vy += .006*b.depth;
-        b.x += b.vx; b.y += b.vy;
-        // Soft sphere-to-sphere collisions keep the motion lively without jitter.
-        for (let j=i+1;j<balls.length;j++) {
-          const other=balls[j], dx=other.x-b.x, dy=other.y-b.y, dist=Math.hypot(dx,dy)||1;
-          const min=b.r+other.r+13;
-          if (dist<min) {
-            const nx=dx/dist, ny=dy/dist, push=(min-dist)*.018;
-            b.vx-=nx*push/ b.mass; b.vy-=ny*push/b.mass;
-            other.vx+=nx*push/other.mass; other.vy+=ny*push/other.mass;
-          }
-        }
+        // Each skill follows its own orbit, creating a continuous rotating skill universe.
+        b.orbit += b.orbitSpeed;
+        const orbitX = 450 + Math.cos(b.orbit) * 190;
+        const orbitY = 260 + Math.sin(b.orbit) * 150;
+        b.x += (orbitX - b.x) * .045 + b.vx;
+        b.y += (orbitY - b.y) * .045 + b.vy;
         if (pointer.active) {
           const dx=b.x-pointer.x, dy=b.y-pointer.y, dist=Math.hypot(dx,dy)||1;
           if (dist<175) { const force=(175-dist)/175*.16; b.vx+=dx/dist*force; b.vy+=dy/dist*force; }
@@ -79,7 +83,7 @@ function initInteractiveLab() {
       ctx.lineWidth=1.5; ctx.strokeStyle=b.color+'c8'; ctx.stroke();
       ctx.beginPath(); ctx.ellipse(b.x-radius*.18,b.y-radius*.28,radius*.52,radius*.22,-.55,Math.PI,Math.PI*2);
       ctx.strokeStyle='#ffffff55'; ctx.lineWidth=2; ctx.stroke();
-      ctx.fillStyle='#f4f7fb'; ctx.font='700 '+(b.label.length>13?10:12)+'px DM Sans, sans-serif';
+      ctx.fillStyle='#f4f7fb'; ctx.font='700 '+(b.label.length>13?8:b.label.length>9?9:10)+'px DM Sans, sans-serif';
       ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(b.label,b.x,b.y);
     });
     if (!reduced && running) frame=requestAnimationFrame(draw);
