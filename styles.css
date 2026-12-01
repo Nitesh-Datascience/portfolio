@@ -630,3 +630,48 @@ input::placeholder, textarea::placeholder { color: var(--subtle); opacity: 1; }
 @media(max-width:850px) { .lab-grid { grid-template-columns:1fr; } .learning-timeline { grid-template-columns:1fr; gap:12px; } }
 @media(max-width:600px) { .lab-panel-heading { padding-inline:17px; } .spotlight-card { padding:22px; } .spotlight-viewport,.spotlight-card { min-height:295px; } .journey-track { grid-template-columns:1fr 1fr; row-gap:22px; } .lab-hint { font-size:9px; } }
 @media(prefers-reduced-motion:reduce) { .spotlight-track { transition:none; } }
+
+
+/* Mobile readability pass: keep supporting text comfortably readable. */
+@media (max-width: 650px) {
+  body { font-size: 16px; }
+  .eyebrow, .hero .eyebrow, .project-meta > span:first-child,
+  .demo-badge, .visual-caption, .comparison > div,
+  .comparison-bar b, .visual-footnote, .donut small,
+  .logistics-legend, .logistics-legend strong, .logistics-legend > small,
+  .case-study summary, .case-body h4, .case-body p, .case-body a,
+  .text-link, .skill-number, .timeline-item > span,
+  .timeline-item p, .timeline-item .timeline-detail,
+  .github-profile small, .github-totals span, .recent-repo > p,
+  .repo-meta, .repo-time, .github-panel-bottom > p,
+  .section-note, .form-field label, .form-note, .form-status,
+  .copy-email, .footer-inner > p, .lab-panel-heading,
+  .live-indicator, .lab-hint, .skill-fallback li,
+  .spotlight-kicker, .spotlight-tags span, .spotlight-links,
+  .spotlight-footer, .journey-track li span, .journey-track li small {
+    font-size: 12px;
+  }
+  .brand-name, .main-nav a, .nav-ready .main-nav a,
+  .header-contact, .hero-toolkit, .hero-socials,
+  .portfolio-strip > div > span, .section-description,
+  .filter-button, .project-result-count, .tags li,
+  .project-actions a, .skill-row p, .about-copy > p,
+  .about-facts > div, .certifications p, .recent-repo h3,
+  .contact-copy > p:not(.eyebrow):not(.copy-status),
+  .form-field input, .form-field textarea, .form-field select,
+  .form-actions .button {
+    font-size: 14px;
+  }
+  .hero-intro, .project-content > p, .case-body p,
+  .skill-row p, .about-copy > p,
+  .contact-copy > p:not(.eyebrow):not(.copy-status) {
+    line-height: 1.75;
+  }
+  .hero-toolkit li, .tags li, .skill-fallback li,
+  .spotlight-tags span { line-height: 1.6; }
+}
+@media (max-width: 370px) {
+  .container { width: calc(100% - 28px); }
+  .hero-intro { font-size: 15px; }
+  .project-content > p { font-size: 14px; }
+}
