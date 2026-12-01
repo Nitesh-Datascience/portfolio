@@ -56,7 +56,7 @@ function initInteractiveLab() {
       if (!reduced) {
         b.phase += .008*b.depth;
         // Each skill follows its own orbit, creating a continuous rotating skill universe.
-        b.orbit += b.orbitSpeed;
+        b.orbit += b.orbitSpeed * 2.4;
         const orbitX = 450 + Math.cos(b.orbit) * 190;
         const orbitY = 260 + Math.sin(b.orbit) * 150;
         b.x += (orbitX - b.x) * .045 + b.vx;
