@@ -27,7 +27,7 @@ function initInteractiveLab() {
   const balls = skills.map((label,i)=>({
     label,
     orbit: (Math.PI * 2 * i) / skills.length,
-    orbitSpeed: .00042 + (i % 5) * .00006,
+    orbitSpeed: .0065 + (i % 5) * .0012,
     x: 450 + Math.cos((Math.PI * 2 * i) / skills.length) * 190,
     y: 260 + Math.sin((Math.PI * 2 * i) / skills.length) * 150,
     vx: 0, vy: 0,
