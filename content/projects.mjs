@@ -19,7 +19,6 @@ export const projects = [
     description: 'Investigate delivery delays, shipping modes, and regional bottlenecks across 180,519 shipment records.',
     tags: ['Pandas', 'KPI design', 'Streamlit'],
     repo: 'https---github.com-Nitesh-Datascience-APL_Logistics',
-    demo: 'https://https---appcom-nitesh-datascience-apllogistics-464avyacan3btze.streamlit.app/',
     question: 'Where are shipments missing delivery commitments, and which segments need attention?',
     approach: 'Clean shipment records, calculate delivery gaps, define SLA metrics, and compare risk across shipping modes, regions, and customer segments.',
     deliverable: 'An interactive logistics control tower, an analysis notebook, and an executive summary.',
